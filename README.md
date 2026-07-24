@@ -1,3 +1,3 @@
 ### Nanodegrees 
 
-- Agentic AI -> Agentic_AI
+- This branch contains hands-on for Agetic AI Nanodegree
