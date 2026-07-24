@@ -1,0 +1,6 @@
+*/__pycache__/*
+# Ignore Python bytecode / cache folders
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
