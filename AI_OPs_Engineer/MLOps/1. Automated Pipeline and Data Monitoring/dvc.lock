@@ -1,0 +1,46 @@
+schema: '2.0'
+stages:
+  ingest:
+    cmd: python ingest.py
+    deps:
+    - path: ingest.py
+      hash: md5
+      md5: 0a38991e384c2e7a42830b93f93f4f80
+      size: 1210
+    params:
+      params.yaml:
+        api.end_date: '2023-12-31'
+        api.latitude: 48.8566
+        api.longitude: 2.3522
+        api.start_date: '2023-01-01'
+        api.variables:
+        - temperature_2m
+        - relative_humidity_2m
+        - wind_speed_10m
+        - precipitation
+        paths.raw: data/raw/weather.csv
+    outs:
+    - path: data/raw/weather.csv
+      hash: md5
+      md5: 16adebfd4024bbc3ae8c3d4dd97e754e
+      size: 300655
+  preprocess:
+    cmd: python preprocess.py
+    deps:
+    - path: data/raw/weather.csv
+      hash: md5
+      md5: 16adebfd4024bbc3ae8c3d4dd97e754e
+      size: 300655
+    - path: preprocess.py
+      hash: md5
+      md5: 49713ee74b5bcb95a902418a9fc4f5f5
+      size: 977
+    params:
+      params.yaml:
+        paths.processed: data/processed/weather_clean.csv
+        paths.raw: data/raw/weather.csv
+    outs:
+    - path: data/processed/weather_clean.csv
+      hash: md5
+      md5: 9dc6c66cac6debf461e60d8c92fc7d45
+      size: 386836

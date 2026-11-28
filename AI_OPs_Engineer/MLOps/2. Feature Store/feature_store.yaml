@@ -1,0 +1,18 @@
+# Tells the Feast how to configure the store and 
+# Where the data sources are
+
+project: credit_fraud_demo
+
+# Place where frature definitions are stored
+registry: ../data/registry.db
+
+# This will create a file based offline store
+# Used to store batch data ingested into feast
+# Used to create training dataset
+provider: local
+
+# This will create sqlite online store
+online_store:
+  type: sqlite
+  path: ../data/online_store.db
+entity_key_serialization_version: 2

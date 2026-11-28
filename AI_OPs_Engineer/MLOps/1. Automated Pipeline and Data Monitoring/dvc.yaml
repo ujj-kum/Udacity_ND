@@ -1,0 +1,31 @@
+stages:
+  ingest:
+    cmd: python ingest.py
+    # Dependencies(files needed)
+    # tells DVC which files the stage reads.
+    # Any change in these files will cause DVC to rerun the stage.
+    deps:
+      - ingest.py
+    # any change in params tells DVC to rerun the stage
+    params:
+      - api.latitude
+      - api.longitude
+      - api.start_date
+      - api.end_date
+      - api.variables
+      - paths.raw
+    outs:
+      - data/raw/weather.csv
+  
+  preprocess:
+    cmd: python preprocess.py
+    deps:
+      - preprocess.py
+      # This dependency connects these 2 stages together. 
+      # It tells DVC that the preprocess stage depends on the output of the ingest stage.
+      - data/raw/weather.csv
+    params:
+      - paths.raw
+      - paths.processed
+    outs:
+      - data/processed/weather_clean.csv
